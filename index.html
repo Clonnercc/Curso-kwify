@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preguiça Artificial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#020617;
+    color:white;
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.step{
+    display:none;
+    opacity:0;
+    transform:translateY(30px);
+    transition:0.5s;
+}
+
+.step.active{
+    display:block;
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1{
+    font-size:2.2rem;
+    margin-bottom:15px;
+}
+
+p{
+    opacity:0.9;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#38bdf8;
+    color:#020617;
+    padding:15px 28px;
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+    display:inline-block;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#0ea5e9;
+}
+
+.counter{
+    background:#ef4444;
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:30px;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.box{
+    background:#020617;
+    border:1px solid rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:14px;
+    margin-top:20px;
+}
+
+.testimonial{
+    background:#020617;
+    padding:15px;
+    border-radius:10px;
+    margin:10px 0;
+    border-left:4px solid #38bdf8;
+    font-size:0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step1">
+        <h1>Você quer aprender a ganhar dinheiro com IA?</h1>
+        <p>Mesmo que nunca tenha trabalhado na internet.</p>
+        <button class="btn" onclick="nextStep()">Sim, quero aprender</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2">
+        <h1>Esse treinamento é para iniciantes</h1>
+        <p>Mais de 55 videoaulas ensinando ChatGPT, Midjourney e outras IAs.</p>
+        <button class="btn" onclick="nextStep()">Continuar</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" id="step3">
+        <div class="counter">
+            Restam apenas <span id="spots">37</span> vagas hoje
+        </div>
+
+        <h1>O maior canal de IA do Brasil</h1>
+        <p>Preguiça Artificial já ajudou centenas de pessoas a começarem do zero.</p>
+
+        <div class="box">
+            <div class="testimonial">
+                “Eu mal sabia mexer no celular. Hoje faço renda extra com IA.”
+                <br><strong>— Carlos, 42 anos</strong>
+            </div>
+
+            <div class="testimonial">
+                “Curso simples, direto e sem enrolação.”
+                <br><strong>— Juliana, 29 anos</strong>
+            </div>
+
+            <div class="testimonial">
+                “Comecei sem saber nada e já tive meus primeiros resultados.”
+                <br><strong>— Marcos, 35 anos</strong>
+            </div>
+        </div>
+
+        <br>
+        <button class="btn" onclick="nextStep()">Quero minha vaga</button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" id="step4">
+        <h1>Garanta seu acesso agora</h1>
+        <p>Entre para a nova geração que usa Inteligência Artificial para criar renda.</p>
+
+        <a class="btn" href="https://pay.kiwify.com.br/OUx0Hgb?afid=etVBQIbJ">
+            Ir para o pagamento
+        </a>
+
+        <p style="margin-top:20px;font-size:0.8rem;opacity:0.6">
+            Acesso imediato após pagamento.
+        </p>
+    </div>
+
+</div>
+
+<script>
+let currentStep = 1;
+
+function nextStep(){
+    document.getElementById("step"+currentStep).classList.remove("active");
+    currentStep++;
+    document.getElementById("step"+currentStep).classList.add("active");
+}
+
+/* Contador de vagas dinâmico */
+let spots = 37;
+setInterval(()=>{
+    if(spots > 12){
+        spots--;
+        document.getElementById("spots").innerText = spots;
+    }
+}, 7000);
+</script>
+
+</body>
+</html>
